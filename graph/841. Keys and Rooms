@@ -1,3 +1,4 @@
+//DFS
 class Solution {
     public boolean canVisitAllRooms(List<List<Integer>> rooms) {
         int n=rooms.size();
@@ -18,5 +19,32 @@ class Solution {
                 dfs(rooms,key,visited);
             }
         }
+    }
+}
+
+
+//BFS
+
+class Solution {
+    public boolean canVisitAllRooms(List<List<Integer>> rooms) {
+        int n=rooms.size();
+        boolean[] visited=new boolean[n];
+        Queue<Integer> queue=new LinkedList<>();
+        queue.add(0);
+        while(!queue.isEmpty()){
+            int curr=queue.remove();
+            visited[curr]=true;
+            for(int i=0;i<rooms.get(curr).size();i++){
+                if(!visited[rooms.get(curr).get(i)]){
+                    queue.add(rooms.get(curr).get(i));
+                }
+            }
+        }
+        for(int i=0;i<n;i++){
+            if(!visited[i]){
+                return false;
+            }
+        }
+        return true;
     }
 }
