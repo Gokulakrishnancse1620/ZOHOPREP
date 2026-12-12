@@ -1,0 +1,18 @@
+class Solution {
+    public int mincostTickets(int[] days, int[] costs) {
+        int lastDay=days[days.length-1];//find last day i.e max day;
+        int[] dp=new int[lastDay+1];//create dp for all days
+        boolean[] isTravel=new boolean[lastDay+1];//check the days travel or not
+        for(int day:days)isTravel[day]=true;//mark travelled days true remainig false
+        for(int i=1;i<=lastDay;i++){
+            if(!isTravel[i]){
+                dp[i]=dp[i-1];
+                continue;
+            }
+            dp[i]=costs[0]+dp[i-1];//1 day cost
+            dp[i]=Math.min(dp[i],costs[1]+dp[Math.max(i-7,0)]);//seven day cost
+            dp[i]=Math.min(dp[i],costs[2]+dp[Math.max(i-30,0)]);//30 day cost
+        }
+        return dp[lastDay];
+    }
+}   
